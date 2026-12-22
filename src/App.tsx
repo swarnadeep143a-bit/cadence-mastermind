@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
+import { CursorGlow } from './components/CursorGlow';
 import { Hero } from './components/Hero';
 import { StatsBar } from './components/StatsBar';
 import { AboutSection } from './components/AboutSection';
@@ -28,6 +29,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-arch-grid text-[#f2f6f3] relative">
+      <CursorGlow />
       <Navbar onOpenModal={(mode) => openModal(mode)} />
 
       <main>

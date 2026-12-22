@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { StarDecor } from './StarDecor';
+import { soundEngine } from '../utils/sound';
 
 interface HeroProps {
   onOpenModal: (mode: 'apply' | 'login') => void;
@@ -39,7 +40,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
-                onClick={() => onOpenModal('apply')}
+                onClick={() => {
+                  soundEngine.playClick();
+                  onOpenModal('apply');
+                }}
+                onMouseEnter={() => soundEngine.playHover()}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#0b1612] text-white text-[16px] font-medium hover:bg-[#172b24] shadow-[0_12px_30px_-8px_rgba(11,22,18,0.45)] hover:shadow-[0_16px_36px_-6px_rgba(11,22,18,0.6)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
               >
                 Apply Now
@@ -48,6 +53,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
 
               <a
                 href="#how-it-works"
+                onClick={() => soundEngine.playClick()}
+                onMouseEnter={() => soundEngine.playHover()}
                 className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-[#0b1612]/30 bg-white/40 backdrop-blur-sm text-[#0b1612] text-[16px] font-medium hover:bg-white/75 hover:border-[#0b1612]/60 transition-all duration-300"
               >
                 Learn How It Works
@@ -81,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
               {/* Main Photo */}
               <div className="relative w-full h-full rounded-[24px] overflow-hidden shadow-[0_24px_60px_-12px_rgba(11,22,18,0.35)] border border-[#0b1612]/15 bg-[#0b1612]">
                 <img
-                  src="./assets/hero-circle.png"
+                  src="./assets/hero-circle.jpg"
                   alt="Members collaborating around a table"
                   className="w-full h-full object-cover photo-editorial hover:scale-105"
                 />

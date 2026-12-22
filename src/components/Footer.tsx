@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Globe, Mail, MessageCircle, Share2 } from 'lucide-react';
 import { StarDecor } from './StarDecor';
+import { soundEngine } from '../utils/sound';
 
 interface FooterProps {
   onOpenModal: (mode: 'apply' | 'login') => void;
@@ -52,7 +53,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                   FAQ
                 </a>
                 <button
-                  onClick={() => onOpenModal('apply')}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onOpenModal('apply');
+                  }}
+                  onMouseEnter={() => soundEngine.playHover()}
                   className="text-left hover:text-[#b8f27c] transition-colors cursor-pointer"
                 >
                   Contact
@@ -108,7 +113,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </p>
 
                 <button
-                  onClick={() => onOpenModal('apply')}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onOpenModal('apply');
+                  }}
+                  onMouseEnter={() => soundEngine.playHover()}
                   className="mt-8 inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#0b1612] text-white text-[16px] font-medium hover:bg-[#172b24] shadow-[0_10px_28px_rgba(11,22,18,0.35)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                 >
                   Join Cadence

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 const faqItems = [
   {
@@ -71,7 +72,11 @@ export const FAQ: React.FC = () => {
                 }`}
               >
                 <button
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setOpenIndex(isOpen ? null : idx);
+                  }}
+                  onMouseEnter={() => soundEngine.playHover()}
                   className="w-full px-7 sm:px-9 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer"
                   aria-expanded={isOpen}
                 >

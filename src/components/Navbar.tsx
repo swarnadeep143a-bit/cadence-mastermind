@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 interface NavbarProps {
   onOpenModal: (mode: 'apply' | 'login') => void;
@@ -15,6 +16,12 @@ const navLinks = [
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+
+  const handleToggleSound = () => {
+    const next = soundEngine.toggle();
+    setSoundOn(next);
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#070d0b]/85 border-b border-white/10">
@@ -49,7 +56,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
         {/* Actions */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onOpenModal('login')}
+            onClick={handleToggleSound}
+            aria-label={soundOn ? 'Mute UI sound effects' : 'Enable UI sound effects'}
+            title={soundOn ? 'Sound On' : 'Sound Off'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 bg-white/5 text-[#f2f6f3]/80 hover:text-[#b8f27c] hover:border-[#b8f27c]/40 transition-all duration-300 cursor-pointer"
+          >
+            {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-[#9eb0a7]" />}
+          </button>
+
+          <button
+            onClick={() => {
+              soundEngine.playClick();
+              onOpenModal('login');
+            }}
+            onMouseEnter={() => soundEngine.playHover()}
             className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-white/20 bg-white/5 text-[#f2f6f3] text-[15px] font-medium hover:bg-[#b8f27c] hover:text-[#070d0b] hover:border-[#b8f27c] hover:shadow-[0_0_24px_rgba(184,242,124,0.35)] transition-all duration-300 cursor-pointer"
           >
             Log in

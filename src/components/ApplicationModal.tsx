@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    soundEngine.playSuccess();
     setSubmitted(true);
   };
 

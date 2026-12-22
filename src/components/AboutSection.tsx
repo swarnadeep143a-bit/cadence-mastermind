@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
           {/* Left Photo */}
           <div className="lg:col-span-6 relative rounded-[28px] overflow-hidden border border-white/15 bg-[#0b1612] min-h-[420px] lg:min-h-[680px] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)] group">
             <img
-              src="./assets/about-meeting.png"
+              src="./assets/about-meeting.jpg"
               alt="Virtual mastermind session in progress"
               className="w-full h-full object-cover photo-editorial-bw group-hover:scale-105"
             />

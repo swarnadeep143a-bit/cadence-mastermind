@@ -88,7 +88,7 @@ export const HowItWorks: React.FC = () => {
           {/* Tall Left Photo spanning 2 rows on lg */}
           <div className="md:col-span-2 lg:col-span-1 lg:row-span-2 rounded-[24px] overflow-hidden border border-white/15 bg-[#0b1612] min-h-[340px] lg:min-h-full shadow-[0_20px_50px_-12px_rgba(0,0,0,0.55)] group">
             <img
-              src="./assets/how-it-works-call.png"
+              src="./assets/how-it-works-call.jpg"
               alt="Member joining a video mastermind session"
               className="w-full h-full object-cover photo-editorial group-hover:scale-105"
             />

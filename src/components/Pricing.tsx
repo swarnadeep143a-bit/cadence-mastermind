@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { soundEngine } from '../utils/sound';
 
 interface PricingProps {
   onSelectPlan: (planName: string) => void;
@@ -123,7 +124,11 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
 
               <div className="pt-2">
                 <button
-                  onClick={() => onSelectPlan(plan.name)}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onSelectPlan(plan.name);
+                  }}
+                  onMouseEnter={() => soundEngine.playHover()}
                   className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-[16px] font-medium hover:-translate-y-0.5 transition-all duration-300 cursor-pointer ${
                     plan.highlighted
                       ? 'bg-[#070d0b] text-white hover:bg-[#13261f] shadow-[0_12px_28px_-8px_rgba(7,13,11,0.5)]'
